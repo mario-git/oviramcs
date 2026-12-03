@@ -20,6 +20,10 @@
   (setq ns-function-modifier 'hyper))
 
 ;; layout
+;; doom-modeline overrides these, but just to not forget about them
+(line-number-mode 1)
+(column-number-mode 1)
+
 ;; highlight current line
 (global-hl-line-mode 1)
 (global-display-line-numbers-mode)
@@ -161,7 +165,10 @@
   (use-package all-the-icons :if (display-graphic-p))
   (use-package company :config (global-company-mode t))
   (use-package dockerfile-mode)
-  (use-package doom-modeline :demand :config (doom-modeline-mode 1))
+  (use-package doom-modeline
+    :demand
+    :config (doom-modeline-mode 1)
+    :custom (doom-modeline-column-zero-based nil))
   (use-package haml-mode)
   (use-package no-littering)
   (use-package terraform-mode)
