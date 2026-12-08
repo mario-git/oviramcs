@@ -105,6 +105,7 @@
       (goto-char (point-max))
       (eval-print-last-sexp)))
   (load bootstrap-file nil 'nomessage))
+(require 'package)
 (straight-use-package 'use-package)
 
 ;; https://github.com/emacs-dashboard/emacs-dashboard
