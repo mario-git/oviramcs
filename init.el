@@ -146,7 +146,12 @@
     "ja" 'avy-goto-word-0 ;; a as all/any
     "jj" 'avy-goto-char-timer
     "jl" 'avy-goto-line)
+  (general-imap
+    ;; got used to VS Code
+    "M-/" #'ov/comment-or-uncomment-line-or-region
+    "C-v" #'yank)
   (general-nmap
+    "M-/" #'ov/comment-or-uncomment-line-or-region
     "s-[" #'evil-cp-previous-opening
     "s-]" #'evil-cp-next-closing))
 
@@ -232,7 +237,7 @@ It populates ex mode with the right stuff, then you have to press . and CR to re
   ;; on trial (next 2 lines)
   (define-key evil-insert-state-map (kbd "C-o") 'evil-execute-in-normal-state)
   (define-key evil-insert-state-map (kbd "C-R") 'evil-paste-from-register)
-   ;; to display current/out-of-total when navigating search results
+  ;; to display current/out-of-total when navigating search results
   (use-package evil-anzu :config (global-anzu-mode))
   (use-package evil-surround :config (global-evil-surround-mode 1)))
 
@@ -273,7 +278,7 @@ It populates ex mode with the right stuff, then you have to press . and CR to re
     "ca" '(evil-mc-make-all-cursors :which-key "evil-mc all matches")
     "cc" 'ov/evil-mc-toggle-frozen
     "ch" '(evil-mc-make-cursor-here :which-key "evil-mc cursor here")
-    ; would be nice a hydra for next two
+    ;; would be nice a hydra for next two
     "cj" '(evil-mc-make-cursor-move-next-line :which-key "evil-mc make & next line")
     "ck" '(evil-mc-make-cursor-move-prev-line :which-key "evil-mc make & prev line")
     "cp" '(evil-mc-pause-cursors :which-key "evil-mc pause")
@@ -366,8 +371,7 @@ It populates ex mode with the right stuff, then you have to press . and CR to re
     "g r" 'lsp-find-references
     "g e" 'lsp-treemacs-errors-list
     "R" 'lsp-rename)
-  :hook ((clojure-mode . lsp-mode)
-	 (python-mode . lsp-mode))
+  :hook ((clojure-mode . lsp-mode))
   :config
   (use-package lsp-treemacs)
   ;; 1mb
@@ -376,7 +380,7 @@ It populates ex mode with the right stuff, then you have to press . and CR to re
   (setq gc-cons-threshold 100000000))
 
 (use-package org
-  ; straight defaults to savannah, from which you might need half hour to clone org. So...
+  ;; straight defaults to savannah, from which you might need half hour to clone org. So...
   :straight
   (org :type git :host github :repo "emacs-straight/org-mode")
   :config
